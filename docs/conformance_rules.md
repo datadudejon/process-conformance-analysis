@@ -48,3 +48,7 @@ All durations are calendar time: weekends and holidays count. They're measured b
 - **Submission to payment:** from the first submission to `Payment Handled`.
 
 Medians and 90th percentiles are reported, with the number of cases behind each.
+
+## Note added 2026-12-10, after scoring
+
+Rule 4 treats the employee's rejection as the end of a case. That is my reading of "the employee also rejects the request"; the source doesn't define what follows. The main result uses the rule as written above. A follow-up, run afterwards and reported separately, shows the result if "employee rejects, then resubmits" is allowed.

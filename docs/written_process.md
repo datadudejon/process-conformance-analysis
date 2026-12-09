@@ -35,3 +35,7 @@ These are recorded now, before looking at the data, so they can't be tuned to it
 3. **No owner for steps 6 and 7.** Who requests and who makes the payment isn't stated.
 4. **No limit on resubmissions.** A declaration can, as written, be rejected and resubmitted without end.
 5. **No rule for late claims.** The two-month window is stated, but not what happens to a claim filed after it.
+
+## Note added 2026-12-10, after scoring
+
+"Which ends the case" in the rejection rule above is my reading. The source only says the employee "also rejects the request", and doesn't say what happens next. The log shows that the employee's rejection is usually followed by a new submission. See [findings.md](findings.md), finding 1. The text above is left as it was committed before the log was opened.
