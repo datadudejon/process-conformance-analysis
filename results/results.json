@@ -1,0 +1,123 @@
+{
+  "dataset": {
+    "name": "BPI Challenge 2020: Domestic Declarations",
+    "citation": "van Dongen, Boudewijn (2020): BPI Challenge 2020: Domestic Declarations. Version 1. 4TU.ResearchData. dataset. https://doi.org/10.4121/uuid:3f422315-ed9d-4882-891f-e180b5b4feb5",
+    "licence": "CC BY-NC 4.0",
+    "md5": "6a78c39491498363ce4788e0e8ca75ef",
+    "sha256": "0bc3312acf0b9ee5ae6f4ebe9df204005ef11665d62f2d21dd04995161d7532b",
+    "cases": 10500,
+    "events": 56437
+  },
+  "rules": "docs/conformance_rules.md",
+  "cases_by_start_year": {
+    "2017": 2240,
+    "2018": 8260
+  },
+  "scored": {
+    "2018": {
+      "cases": 8260,
+      "finished": 8151,
+      "not_finished": 109,
+      "follows_written_process": 7303,
+      "follows_share": 0.896,
+      "cases_with_unnamed_step": 1,
+      "unnamed_steps": {
+        "Declaration FOR_APPROVAL by ADMINISTRATION": 1
+      },
+      "first_deviations": [
+        {
+          "where": "after the employee's rejection: employee submitted",
+          "cases": 837
+        },
+        {
+          "where": "after final approval: payment made",
+          "cases": 7
+        },
+        {
+          "where": "after a submission: employee rejected",
+          "cases": 4
+        }
+      ],
+      "cases_with_a_rejection": 1063,
+      "final_approval_without_administration": 0,
+      "timing_days": {
+        "submission_to_final_approval": {
+          "cases": 7903,
+          "median_days": 1.9,
+          "p90_days": 7.8
+        },
+        "budget_owner_wait": {
+          "cases": 2874,
+          "median_days": 0.9,
+          "p90_days": 4.9,
+          "over_7_days": 123
+        },
+        "submission_to_payment": {
+          "cases": 7903,
+          "median_days": 8.0,
+          "p90_days": 20.3
+        }
+      }
+    },
+    "2017": {
+      "cases": 2240,
+      "finished": 2176,
+      "not_finished": 64,
+      "follows_written_process": 9,
+      "follows_share": 0.0041,
+      "cases_with_unnamed_step": 723,
+      "unnamed_steps": {
+        "Declaration APPROVED by PRE_APPROVER": 663,
+        "Declaration REJECTED by PRE_APPROVER": 80,
+        "Declaration REJECTED by MISSING": 57,
+        "Declaration SAVED by EMPLOYEE": 1
+      },
+      "first_deviations": [
+        {
+          "where": "after a submission: supervisor gave final approval",
+          "cases": 1437
+        },
+        {
+          "where": "a step the description doesn't name: Declaration APPROVED by PRE_APPROVER",
+          "cases": 595
+        },
+        {
+          "where": "a step the description doesn't name: Declaration REJECTED by PRE_APPROVER",
+          "cases": 79
+        },
+        {
+          "where": "after a submission: supervisor rejected",
+          "cases": 52
+        },
+        {
+          "where": "after the employee's rejection: employee submitted",
+          "cases": 3
+        },
+        {
+          "where": "a step the description doesn't name: Declaration SAVED by EMPLOYEE",
+          "cases": 1
+        }
+      ],
+      "cases_with_a_rejection": 199,
+      "final_approval_without_administration": 2121,
+      "timing_days": {
+        "submission_to_final_approval": {
+          "cases": 2139,
+          "median_days": 0.0,
+          "p90_days": 4.0
+        },
+        "budget_owner_wait": {
+          "cases": 4,
+          "median_days": 1.8,
+          "p90_days": 7.7,
+          "over_7_days": 1
+        },
+        "submission_to_payment": {
+          "cases": 2139,
+          "median_days": 7.1,
+          "p90_days": 19.2
+        }
+      }
+    }
+  }
+}
