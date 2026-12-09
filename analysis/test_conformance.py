@@ -3,7 +3,8 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from conformance import first_deviation  # noqa: E402
+from datetime import datetime, timedelta  # noqa: E402
+from conformance import first_deviation, score, timings  # noqa: E402
 
 SUB = "Declaration SUBMITTED by EMPLOYEE"
 ADM_A = "Declaration APPROVED by ADMINISTRATION"
@@ -45,6 +46,31 @@ class Rules(unittest.TestCase):
 
     def test_unfinished(self):
         self.assertEqual(first_deviation([SUB, ADM_A]), "ends after administration's approval")
+
+
+
+def case(*steps):
+    """steps: (label, days after the start)."""
+    t0 = datetime(2018, 1, 1)
+    return {"attributes": {}, "events": [{"concept:name": n, "time:timestamp": t0 + timedelta(days=d)} for n, d in steps]}
+
+
+class Timing(unittest.TestCase):
+    def test_durations(self):
+        c = case((SUB, 0), (ADM_R, 1), (SUB, 3), (ADM_A, 4), (BO_A, 12), (SUP_A, 13), (REQ, 13), (PAY, 15))
+        t = timings([c])
+        # Final approval is measured from the last submission before it.
+        self.assertEqual(t["submission_to_final_approval"]["median_days"], 10.0)
+        self.assertEqual(t["budget_owner_wait"]["median_days"], 8.0)
+        self.assertEqual(t["budget_owner_wait"]["over_7_days"], 1)
+        # Payment is measured from the first submission.
+        self.assertEqual(t["submission_to_payment"]["median_days"], 15.0)
+
+    def test_finished_filter(self):
+        done = case((SUB, 0), (ADM_A, 1), (SUP_A, 2), (REQ, 2), (PAY, 3))
+        open_case = case((SUB, 0), (ADM_A, 1))
+        result = score([done, open_case])
+        self.assertEqual((result["finished"], result["not_finished"], result["follows_written_process"]), (1, 1, 1))
 
 
 if __name__ == "__main__":
