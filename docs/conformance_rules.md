@@ -52,3 +52,9 @@ Medians and 90th percentiles are reported, with the number of cases behind each.
 ## Note added 2026-12-10, after scoring
 
 Rule 4 treats the employee's rejection as the end of a case. That is my reading of "the employee also rejects the request"; the source doesn't define what follows. The main result uses the rule as written above. A follow-up, run afterwards and reported separately, shows the result if "employee rejects, then resubmits" is allowed.
+
+## Note added 2026-12-16, after review
+
+The checker now does what the paragraph above says about steps the description doesn't name. It skips them and judges the rest of the sequence, instead of stopping and recording the unnamed step as the departure. The main 2018 result is unchanged: 7,303 of 8,151 (89.6%). It changes the reason recorded for some 2017 cases, where an unnamed step used to stop the check before the missing administration step was reached.
+
+The lenient reading of rule 4 is in `analysis/conformance.py` as `LENIENT_TRANSITIONS`. It is used only by `analysis/followups.py`, which writes `results/followups.json`. The rule text above is unchanged.

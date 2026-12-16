@@ -2,7 +2,7 @@
 
 Data: BPI Challenge 2020, Domestic Declarations (van Dongen, 2020, 4TU.ResearchData, CC BY-NC 4.0). 10,500 travel-expense declarations, 56,437 recorded events, Eindhoven University of Technology, 2017–2019.
 
-The written process is in [written_process.md](written_process.md). The rules for comparing it with the log were written down before scoring, in [conformance_rules.md](conformance_rules.md). Every number below comes from `results/results.json` (main result) or `analysis/followups.py` (follow-up counts, run afterwards to explain the main result).
+The written process is in [written_process.md](written_process.md). The rules for comparing it with the log were written down before scoring, in [conformance_rules.md](conformance_rules.md). Every number below comes from `results/results.json` (main result), `results/followups.json` (follow-up counts, run afterwards to explain the main result) or `analysis/followups.py`.
 
 ## Main result (2018, the year the description covers)
 
@@ -16,20 +16,25 @@ The other 848 left it at these points:
 | Payment was made without a payment request first | 7 |
 | The employee rejected it straight after submitting | 4 |
 
-One gap explains almost all of it, and it depends on how the rejection rule is read (finding 1).
+Almost all of that gap is one step, and it depends on how the rejection rule is read (finding 1).
 
 ## Finding 1: the rejection rule doesn't describe what people do
 
-The description presents two alternatives after a rejection: the employee resubmits, or the employee also rejects the request. It doesn't say what happens after the employee's rejection. I read it as ending the case, and wrote that into the rules before scoring.
+The description presents two alternatives after a rejection: the employee resubmits, or the employee also rejects the request. It doesn't say what follows the employee's rejection. I read it as ending the case and wrote that into the rules before scoring. That reading gives 89.6%.
 
-The log records both, one after the other: the employee rejects, then resubmits.
+The log shows the employee's rejection going two ways. There are 1,204 of them in 2018. 956 are followed by a resubmission. The other 248 end the declaration.
 
-- In 2018 there were 979 resubmissions. 956 of them (97.7%) came straight after the employee's own rejection.
-- The employee's rejection is always recorded by a staff member in the employee role, never by SYSTEM. It comes a median of 23 hours after the approver's rejection, and none within a minute, so it isn't an automatic status change.
-- The resubmission then follows a median of 5.2 hours after the employee's rejection.
-- If "employee rejects, then resubmits" is allowed, **8,137 of the 8,151 finished declarations (99.8%) follow the written process.**
+- **The 956 resubmissions** come a median of 5.2 hours after the employee's rejection. The tail is long: 356 come more than a day later, 132 more than a week later, and the longest is 150 days.
+- **The 248 endings** never resubmit. The employee's rejection comes a median of 22.4 hours after the approver's rejection, and 216 of these declarations had been submitted only once. They are spread across the year, 16 in January and 29 in December, against a log that runs to June 2019, so it isn't a cut-off.
 
-So the two readings give 89.6% and 99.8%. Either way, the written rule leaves out a step that happens in nearly every resubmission. A reader can't tell from the text that the employee's rejection usually comes before a resubmission. Only the log shows it.
+Resubmissions have other causes too. Of the 979 resubmissions in 2018, 956 follow an employee's rejection, 19 follow administration's, 2 the supervisor's, 1 the budget owner's, and 1 a step the description doesn't name. So the description's stated path, "the employee resubmits" directly after an approver's rejection, happens, just rarely.
+
+If the employee's rejection is read as a hand-back, so that it may end the case, be followed by a resubmission, or be recorded straight after the employee's own submission, **8,143 of the 8,151 (99.9%) follow the written process.** Eight fail under either reading:
+
+- **Seven payments with no recorded request:** declarations 115669, 124535, 138147, 136996, 138710, 142992, 141310. Six were paid 37 to 56 days after final approval; 115669 was paid 284 days after. Payment here is stamped by a nightly batch: 6,804 of 7,903 payments are at 17:31 and none is on a weekend. The log can't show whether the request step was skipped or just not recorded.
+- **Declaration 108210**, which records two submissions in a row after several rejection cycles. It also contains the one 2018 step the description doesn't name. It fails on the repeated submission.
+
+Both readings are reported because the source states neither. The strict one is the pre-registered result. The lenient one is a follow-up in `results/followups.json`. If the 109 unfinished declarations are counted as non-conforming, the shares fall to 88.4% and 98.6% of all 8,260.
 
 ## Finding 2: there's no deadline, and some approvals wait
 
@@ -52,12 +57,7 @@ These counts use all 8,260 declarations from 2018.
 
 ## The 2017 pilot was a different process
 
-Only 9 of 2,176 finished 2017 declarations (0.4%) followed the written process.
-
-- 1,437 went from submission straight to the supervisor's final approval, with no administration step.
-- 663 had an approval from a pre-approver, a role the description never names.
-
-This matches the organisers' note that the 2017 pilot "changed slightly on several occasions". The description only fits 2018, which is why the two years are never pooled.
+Only 9 of 2,176 finished 2017 declarations (0.4%) followed the written process. 2,021 cases went from a submission straight to the supervisor's final approval, skipping administration. 663 contain a pre-approver approval the description never names. The two groups overlap. This matches the organisers' note that the 2017 pilot "changed slightly on several occasions". The description only fits 2018, which is why the two years are never pooled.
 
 ## Checks on the data
 
@@ -69,5 +69,5 @@ This matches the organisers' note that the 2017 pilot "changed slightly on sever
 
 - The description is the organisers' summary, not the university's own SOP.
 - Resources are anonymised. The log can't show whether a skipped budget-owner step was because one person held both roles, so both paths count as following the process.
-- "Finished" includes declarations whose last event is the employee's rejection (248 in 2018). Finding 1 shows that step is usually followed by a resubmission, so a few of these may be unfinished, not abandoned.
+- The 248 declarations that end on the employee's rejection are counted as finished because the log has no later event. They may be abandoned claims, or claims finished outside the system. The log can't tell.
 - "Not finished" in 2018 is 109 declarations. 100 were saved as drafts and never submitted. 9 ended on a rejection with no next step recorded.

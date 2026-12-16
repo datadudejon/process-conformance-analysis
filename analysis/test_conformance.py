@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from datetime import datetime, timedelta  # noqa: E402
-from conformance import first_deviation, score, timings  # noqa: E402
+from conformance import LENIENT_TRANSITIONS, first_deviation, score, timings  # noqa: E402
 
 SUB = "Declaration SUBMITTED by EMPLOYEE"
 ADM_A = "Declaration APPROVED by ADMINISTRATION"
@@ -37,15 +37,30 @@ class Rules(unittest.TestCase):
     def test_skipping_administration(self):
         self.assertEqual(first_deviation([SUB, SUP_A, REQ, PAY]), "after a submission: supervisor gave final approval")
 
-    def test_unnamed_step(self):
+    def test_unnamed_step_is_skipped(self):
+        # The pre-approver isn't named in the description, so it is skipped.
+        # The case still fails because administration never approved.
         self.assertEqual(first_deviation([SUB, PRE_A, SUP_A, REQ, PAY]),
-                         "a step the description doesn't name: " + PRE_A)
+                         "after a submission: supervisor gave final approval")
+
+    def test_unnamed_step_does_not_change_a_valid_path(self):
+        self.assertIsNone(first_deviation([SUB, ADM_A, PRE_A, SUP_A, REQ, PAY]))
 
     def test_payment_without_request(self):
         self.assertEqual(first_deviation([SUB, ADM_A, SUP_A, PAY]), "after final approval: payment made")
 
     def test_unfinished(self):
         self.assertEqual(first_deviation([SUB, ADM_A]), "ends after administration's approval")
+
+    def test_lenient_allows_hand_back(self):
+        self.assertIsNone(first_deviation([SUB, ADM_R, EMP_R, SUB, ADM_A, SUP_A, REQ, PAY], LENIENT_TRANSITIONS))
+
+    def test_lenient_allows_hand_back_right_after_submitting(self):
+        self.assertIsNone(first_deviation([SUB, EMP_R, SUB, ADM_A, SUP_A, REQ, PAY], LENIENT_TRANSITIONS))
+
+    def test_lenient_still_flags_payment_without_request(self):
+        self.assertEqual(first_deviation([SUB, ADM_A, SUP_A, PAY], LENIENT_TRANSITIONS),
+                         "after final approval: payment made")
 
 
 

@@ -4,6 +4,7 @@ Implements docs/conformance_rules.md exactly. Writes results/results.json.
 Run: python -I analysis/conformance.py
 """
 import collections
+import copy
 import json
 import math
 import statistics
@@ -71,15 +72,29 @@ TRANSITIONS = {
 ACCEPTING = {"paid", "ended"}
 FINISHING_LABELS = {"Payment Handled", "Declaration REJECTED by EMPLOYEE"}
 
+# Follow-up reading (2026-12-16), reported by analysis/followups.py and never
+# used by main(): the employee's rejection is a hand-back. It may end the case,
+# be followed by a resubmission, or be recorded straight after the employee's
+# own submission. Everything else stays as written above.
+LENIENT_TRANSITIONS = copy.deepcopy(TRANSITIONS)
+LENIENT_TRANSITIONS["ended"] = {"SUB": "submitted"}
+LENIENT_TRANSITIONS["submitted"]["EMP_R"] = "ended"
 
-def first_deviation(labels):
-    """None if the sequence fits the written process, else a plain description."""
+
+def first_deviation(labels, transitions=TRANSITIONS):
+    """None if the sequence fits the written process, else a plain description.
+
+    Steps the description doesn't name are skipped, because
+    docs/conformance_rules.md reports them separately and doesn't call them a
+    violation. The rest of the sequence still has to fit, so a case can fail on
+    a named step around one of them.
+    """
     state = "start"
     for label in labels:
         token = TOKENS.get(label)
         if token is None:
-            return f"a step the description doesn't name: {label}"
-        nxt = TRANSITIONS[state].get(token)
+            continue
+        nxt = transitions[state].get(token)
         if nxt is None:
             return f"after {STATE_NAME[state]}: {STEP_NAME[token]}"
         state = nxt

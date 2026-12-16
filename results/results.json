@@ -75,26 +75,26 @@
       "first_deviations": [
         {
           "where": "after a submission: supervisor gave final approval",
-          "cases": 1437
+          "cases": 2021
         },
         {
-          "where": "a step the description doesn't name: Declaration APPROVED by PRE_APPROVER",
-          "cases": 595
-        },
-        {
-          "where": "a step the description doesn't name: Declaration REJECTED by PRE_APPROVER",
-          "cases": 79
+          "where": "after a submission: employee rejected",
+          "cases": 78
         },
         {
           "where": "after a submission: supervisor rejected",
-          "cases": 52
+          "cases": 63
         },
         {
           "where": "after the employee's rejection: employee submitted",
           "cases": 3
         },
         {
-          "where": "a step the description doesn't name: Declaration SAVED by EMPLOYEE",
+          "where": "after a submission: employee submitted",
+          "cases": 1
+        },
+        {
+          "where": "after the start: payment requested",
           "cases": 1
         }
       ],

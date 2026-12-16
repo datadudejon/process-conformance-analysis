@@ -1,0 +1,185 @@
+{
+  "year": 2018,
+  "note": "Follow-ups, not part of the pre-registered rules. The strict reading is results/results.json; everything here explains it.",
+  "readings": {
+    "strict": {
+      "rule": "the employee's rejection ends the case",
+      "follows": 7303,
+      "deviates": 848,
+      "share_of_finished": 0.896,
+      "share_of_all_2018_cases": 0.8841
+    },
+    "lenient": {
+      "rule": "the employee's rejection is a hand-back: it may end the case, be followed by a resubmission, or come straight after the employee's own submission",
+      "follows": 8143,
+      "deviates": 8,
+      "share_of_finished": 0.999,
+      "share_of_all_2018_cases": 0.9858
+    }
+  },
+  "lenient_deviations": [
+    {
+      "where": "after final approval: payment made",
+      "cases": 7,
+      "ids": [
+        "declaration 115669",
+        "declaration 124535",
+        "declaration 138147",
+        "declaration 136996",
+        "declaration 138710",
+        "declaration 142992",
+        "declaration 141310"
+      ]
+    },
+    {
+      "where": "after a submission: employee submitted",
+      "cases": 1,
+      "ids": [
+        "declaration 108210"
+      ]
+    }
+  ],
+  "fail_under_both_readings": [
+    {
+      "id": "declaration 108210",
+      "where": "after a submission: employee submitted",
+      "steps": [
+        "Declaration SUBMITTED by EMPLOYEE",
+        "Declaration REJECTED by ADMINISTRATION",
+        "Declaration REJECTED by EMPLOYEE",
+        "Declaration SUBMITTED by EMPLOYEE",
+        "Declaration APPROVED by ADMINISTRATION",
+        "Declaration REJECTED by SUPERVISOR",
+        "Declaration REJECTED by EMPLOYEE",
+        "Declaration SUBMITTED by EMPLOYEE",
+        "Declaration APPROVED by ADMINISTRATION",
+        "Declaration REJECTED by BUDGET OWNER",
+        "Declaration SUBMITTED by EMPLOYEE",
+        "Declaration FOR_APPROVAL by ADMINISTRATION",
+        "Declaration SUBMITTED by EMPLOYEE",
+        "Declaration APPROVED by ADMINISTRATION",
+        "Declaration APPROVED by BUDGET OWNER",
+        "Declaration FINAL_APPROVED by SUPERVISOR",
+        "Request Payment",
+        "Payment Handled"
+      ]
+    },
+    {
+      "id": "declaration 115669",
+      "where": "after final approval: payment made",
+      "steps": [
+        "Declaration SUBMITTED by EMPLOYEE",
+        "Declaration APPROVED by ADMINISTRATION",
+        "Declaration FINAL_APPROVED by SUPERVISOR",
+        "Payment Handled"
+      ],
+      "days_from_final_approval_to_payment": 284
+    },
+    {
+      "id": "declaration 124535",
+      "where": "after final approval: payment made",
+      "steps": [
+        "Declaration SUBMITTED by EMPLOYEE",
+        "Declaration APPROVED by ADMINISTRATION",
+        "Declaration REJECTED by SUPERVISOR",
+        "Declaration SUBMITTED by EMPLOYEE",
+        "Declaration APPROVED by ADMINISTRATION",
+        "Declaration FINAL_APPROVED by SUPERVISOR",
+        "Payment Handled"
+      ],
+      "days_from_final_approval_to_payment": 56
+    },
+    {
+      "id": "declaration 138147",
+      "where": "after final approval: payment made",
+      "steps": [
+        "Declaration SUBMITTED by EMPLOYEE",
+        "Declaration APPROVED by ADMINISTRATION",
+        "Declaration APPROVED by BUDGET OWNER",
+        "Declaration FINAL_APPROVED by SUPERVISOR",
+        "Payment Handled"
+      ],
+      "days_from_final_approval_to_payment": 48
+    },
+    {
+      "id": "declaration 136996",
+      "where": "after final approval: payment made",
+      "steps": [
+        "Declaration SUBMITTED by EMPLOYEE",
+        "Declaration APPROVED by ADMINISTRATION",
+        "Declaration APPROVED by BUDGET OWNER",
+        "Declaration FINAL_APPROVED by SUPERVISOR",
+        "Payment Handled"
+      ],
+      "days_from_final_approval_to_payment": 48
+    },
+    {
+      "id": "declaration 138710",
+      "where": "after final approval: payment made",
+      "steps": [
+        "Declaration SUBMITTED by EMPLOYEE",
+        "Declaration APPROVED by ADMINISTRATION",
+        "Declaration FINAL_APPROVED by SUPERVISOR",
+        "Payment Handled"
+      ],
+      "days_from_final_approval_to_payment": 48
+    },
+    {
+      "id": "declaration 142992",
+      "where": "after final approval: payment made",
+      "steps": [
+        "Declaration SUBMITTED by EMPLOYEE",
+        "Declaration APPROVED by ADMINISTRATION",
+        "Declaration FINAL_APPROVED by SUPERVISOR",
+        "Payment Handled"
+      ],
+      "days_from_final_approval_to_payment": 37
+    },
+    {
+      "id": "declaration 141310",
+      "where": "after final approval: payment made",
+      "steps": [
+        "Declaration SUBMITTED by EMPLOYEE",
+        "Declaration APPROVED by ADMINISTRATION",
+        "Declaration FINAL_APPROVED by SUPERVISOR",
+        "Payment Handled"
+      ],
+      "days_from_final_approval_to_payment": 48
+    }
+  ],
+  "employee_rejection": {
+    "employee_rejections_total": 1204,
+    "cases_ending_on_it": 248,
+    "submissions_per_ending_case": {
+      "1": 216,
+      "2": 29,
+      "3": 2,
+      "6": 1
+    },
+    "hours_from_approver_rejection": {
+      "cases": 248,
+      "median": 22.4,
+      "max": 651.9
+    }
+  },
+  "resubmissions": {
+    "total": 979,
+    "after_an_employee_rejection": 956,
+    "after_administration_rejection": 19,
+    "after_budget_owner_rejection": 1,
+    "after_supervisor_rejection": 2,
+    "after_a_step_the_description_does_not_name": 1,
+    "hours_after_an_employee_rejection": {
+      "cases": 956,
+      "median": 5.2,
+      "max": 3610.5,
+      "over_1_day": 356,
+      "over_7_days": 132
+    }
+  },
+  "payment_timestamps": {
+    "cases_with_payment": 7903,
+    "at_17_31": 6804,
+    "on_a_weekend": 0
+  }
+}
